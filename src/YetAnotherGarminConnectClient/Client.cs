@@ -68,11 +68,13 @@ namespace YetAnotherGarminConnectClient
 
             catch (FlurlHttpException ex)
             {
-                this._logger.Error(ex, "Failed to upload activity to Garmin. Flur Exception.");
+                var body = await ex.GetResponseStringAsync() ?? string.Empty;
+                if (body.Length > 300) body = body[..300];
+                this._logger.Error(ex, $"Failed to upload activity to Garmin: HTTP {ex.StatusCode?.ToString() ?? "no answer"} {body}".TrimEnd());
             }
             catch (Exception ex)
             {
-                this._logger.Error(ex, "Failed to upload activity to Garmin.");
+                this._logger.Error(ex, $"Failed to upload activity to Garmin: {ex.Message}");
             }
             finally
             {
