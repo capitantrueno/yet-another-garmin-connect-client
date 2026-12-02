@@ -54,9 +54,9 @@ namespace YetAnotherGarminConnectClient.Tests
         {
             try
             {
-                var accessToken = "";
-                var tokenSecret = "";
-                await _client.SetOAuth2Token(accessToken, tokenSecret);
+                var refreshToken = "";
+                var diClientId = "";
+                await _client.RefreshOAuth2Token(refreshToken, diClientId);
 
             }
             catch (Exception ex)

@@ -12,14 +12,10 @@ namespace YetAnotherGarminConnectClient
 
             if(!string.IsNullOrEmpty(credentials.AccessToken) && !string.IsNullOrEmpty(credentials.TokenSecret) && string.IsNullOrEmpty(mfaCode))
             {
-                await SetOAuth2Token(credentials.AccessToken, credentials.TokenSecret);
+                await RefreshOAuth2Token(credentials.AccessToken, credentials.TokenSecret);
 
-                result.AccessToken = this._oAuth1AccessToken;
-                result.TokenSecret = this._oAuth1TokenSecret;
-
-                _authStatus = OAuth2Token == null 
-                    ? AuthStatus.OAuthToken2IsNullFromSavedOAuth1
-                    : AuthStatus.Authenticated;
+                result.AccessToken = this._diRefreshToken;
+                result.TokenSecret = this._diClientId;
             }
 
             if (!IsOAuthValid)

@@ -32,6 +32,8 @@ namespace YetAnotherGarminConnectClient.Dto
         MFAAuthBlockedByCloudFlare = 21,
         InvalidMFACode = 22,
         OAuthToken2IsNullFromSavedOAuth1 = 23,
+        DiTokenExchangeFailed = 24,
+        DiTokenRefreshFailed = 25,
 
     }
 }

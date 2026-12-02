@@ -21,7 +21,10 @@
     <PackageReference Include="Garmin.FIT.Sdk" Version="21.171.0" />
     <PackageReference Include="NLog" Version="5.2.4" />
     <PackageReference Include="NLog.Extensions.Logging" Version="5.3.4" />
-    <PackageReference Include="OAuth.DotNetCore" Version="3.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="YetAnotherGarminConnectClient.Tests" />
   </ItemGroup>
 
 </Project>
