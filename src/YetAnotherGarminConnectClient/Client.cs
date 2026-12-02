@@ -68,11 +68,13 @@ namespace YetAnotherGarminConnectClient
 
             catch (FlurlHttpException ex)
             {
-                this._logger.Error(ex, "Failed to upload activity to Garmin. Flur Exception.");
+                var body = await ex.GetResponseStringAsync() ?? string.Empty;
+                if (body.Length > 300) body = body[..300];
+                this._logger.Error(ex, $"Failed to upload activity to Garmin: HTTP {ex.StatusCode?.ToString() ?? "no answer"} {body}".TrimEnd());
             }
             catch (Exception ex)
             {
-                this._logger.Error(ex, "Failed to upload activity to Garmin.");
+                this._logger.Error(ex, $"Failed to upload activity to Garmin: {ex.Message}");
             }
             finally
             {
@@ -80,11 +82,11 @@ namespace YetAnotherGarminConnectClient
                 {
                     var result = response.DetailedImportResult;
 
-                    if (result.failures.Any())
+                    if (result?.failures?.Any() == true)
                     {
                         foreach (var failure in result.failures)
                         {
-                            if (failure.Messages.Any())
+                            if (failure.Messages?.Any() == true)
                             {
                                 foreach (var message in failure.Messages)
                                 {
@@ -164,7 +166,7 @@ namespace YetAnotherGarminConnectClient
                         var response = await UploadActivity(".fit", file);
                         if (response != null && response.DetailedImportResult != null)
                         {
-                            result.UploadId = response.DetailedImportResult.uploadId;
+                            result.UploadId = response.DetailedImportResult.uploadId ?? 0;
                             result.IsSuccess = true;
                         }
                     }
