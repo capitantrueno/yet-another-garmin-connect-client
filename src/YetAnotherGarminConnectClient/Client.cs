@@ -82,11 +82,11 @@ namespace YetAnotherGarminConnectClient
                 {
                     var result = response.DetailedImportResult;
 
-                    if (result.failures.Any())
+                    if (result?.failures?.Any() == true)
                     {
                         foreach (var failure in result.failures)
                         {
-                            if (failure.Messages.Any())
+                            if (failure.Messages?.Any() == true)
                             {
                                 foreach (var message in failure.Messages)
                                 {
@@ -166,7 +166,7 @@ namespace YetAnotherGarminConnectClient
                         var response = await UploadActivity(".fit", file);
                         if (response != null && response.DetailedImportResult != null)
                         {
-                            result.UploadId = response.DetailedImportResult.uploadId;
+                            result.UploadId = response.DetailedImportResult.uploadId ?? 0;
                             result.IsSuccess = true;
                         }
                     }
