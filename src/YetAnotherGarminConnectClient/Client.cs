@@ -9,40 +9,24 @@ namespace YetAnotherGarminConnectClient
 {
     internal partial class Client : IClient
     {
-        private readonly string _consumerKey;
-        private readonly string _consumerSecret;
         private readonly string _domain = URLs.GARMIN_DOMAIN_GLOBAL;
         private AuthStatus _authStatus;
-        private string _mfaCsrfToken = string.Empty;
+        private string _mfaMethod = "email";
         CookieJar _cookieJar = null;
-
-        private readonly object _commonQueryParams;
 
         private ILogger _logger => NLog.LogManager.GetLogger("Client");
         public OAuth2Token OAuth2Token { get; private set; }
         public DateTime _oAuth2TokenValidUntil { get; private set; }
 
-        private string _oAuth1AccessToken = string.Empty;
-        private string _oAuth1TokenSecret = string.Empty;
+        // Returned to the caller as AccessToken / TokenSecret so it can skip the login next time.
+        private string _diRefreshToken = string.Empty;
+        private string _diClientId = string.Empty;
 
 
         private Client() { }
-        internal Client(string domain, string consumerKey, string consumerSecret)
+        internal Client(string domain)
         {
             _domain = domain;
-            _consumerKey = consumerKey;
-            _consumerSecret = consumerSecret;
-            _commonQueryParams = new
-            {
-                id = "gauth-widget",
-                embedWidget = "true",
-                gauthHost = URLs.SSO_EMBED_URL(_domain),
-                redirectAfterAccountCreationUrl = URLs.SSO_EMBED_URL(_domain),
-                redirectAfterAccountLoginUrl = URLs.SSO_EMBED_URL(_domain),
-                service = URLs.SSO_EMBED_URL(_domain),
-                source = URLs.SSO_EMBED_URL(_domain),
-            };
-
         }
 
         public bool IsOAuthValid
@@ -67,10 +51,9 @@ namespace YetAnotherGarminConnectClient
                 using (var stream = new MemoryStream(file))
                 {
                     response = await $"{URLs.UPLOAD_URL(_domain)}/{format}"
+                 .WithHeaders(MagicStrings.NativeApiHeaders())
                  .WithOAuthBearerToken(OAuth2Token.Access_Token)
-                 .WithHeader("NK", "NT")
-                 .WithHeader("origin", URLs.ORIGIN(_domain))
-                 .WithHeader("User-Agent", MagicStrings.USER_AGENT)
+                 .WithHeader("Accept", "application/json")
                  .AllowHttpStatus("2xx,409")
                  .PostMultipartAsync((data) =>
                  {
@@ -135,8 +118,8 @@ namespace YetAnotherGarminConnectClient
                         ? await this.Authenticate(email, password)
                         : await this.CompleteMFAAuthAsync(mfaCode);
 
-                    result.AccessToken = this._oAuth1AccessToken;
-                    result.TokenSecret = this._oAuth1TokenSecret;
+                    result.AccessToken = this._diRefreshToken;
+                    result.TokenSecret = this._diClientId;
 
                     if (!authResult.IsSuccess)
                     {

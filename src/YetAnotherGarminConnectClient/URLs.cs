@@ -9,16 +9,14 @@ namespace YetAnotherGarminConnectClient
 {
     public static class URLs
     {
-        public static string GARMIN_API_CONSUMER_KEYS = "https://github.com/lswiderski/yet-another-garmin-connect-client/raw/main/oauth_consumer.json";
-        public static string OAUTH_EXCHANGE_URL(string domain) => $"https://connectapi.{domain}/oauth-service/oauth/exchange/user/2.0";
-        public static string OAUTH1_URL(string ticket, string domain) => $"https://connectapi.{domain}/oauth-service/oauth/preauthorized?ticket={ticket}&login-url=https://sso.{domain}/sso/embed&accepts-mfa-tokens=true";
         public static string ORIGIN(string domain) => $"https://sso.{domain}";
-        public static string REFERER(string domain) => $"https://sso.{domain}/sso/signin";
-        public static string SSO_SIGNIN_URL(string domain) => $"https://sso.{domain}/sso/signin";
-        public static string SSO_EMBED_URL(string domain) => $"https://sso.{domain}/sso/embed";
+        public static string MOBILE_SIGNIN_URL(string domain) => $"https://sso.{domain}/mobile/sso/en_US/sign-in";
+        public static string MOBILE_LOGIN_URL(string domain) => $"https://sso.{domain}/mobile/api/login";
+        public static string MOBILE_MFA_URL(string domain) => $"https://sso.{domain}/mobile/api/mfa/verifyCode";
+        public static string IOS_SERVICE_URL(string domain) => $"https://mobile.integration.{domain}/gcm/ios";
+        public static string DI_TOKEN_URL(string domain) => $"https://diauth.{domain}/di-oauth2-service/oauth/token";
         public static string UPLOAD_URL(string domain) => $"https://connectapi.{domain}/upload-service/upload";
         public static string SOCIAL_PROFILE_URL(string domain) => $"https://connectapi.{domain}/userprofile-service/socialProfile";
-        public static string SSO_ENTER_MFA_URL(string domain) => $"https://sso.{domain}/sso/verifyMFA/loginEnterMfaCode";
         public static string GARMIN_DOMAIN_GLOBAL = "garmin.com";
         public static string GARMIN_DOMAIN_CHINA = "garmin.cn";
     }

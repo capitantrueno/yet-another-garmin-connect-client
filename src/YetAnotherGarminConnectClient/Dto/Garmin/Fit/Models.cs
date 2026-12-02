@@ -73,6 +73,7 @@ namespace YetAnotherGarminConnectClient.Dto.Garmin.Fit
     {
         public string Email { set; get; } = default!;
         public string Password { set; get; } = default!;
+        // Saved session, as returned in UploadResult: AccessToken = DI refresh token, TokenSecret = DI client ID.
         public string? AccessToken { get; set; }
         public string? TokenSecret { get; set; }
     }

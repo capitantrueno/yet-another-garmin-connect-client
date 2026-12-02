@@ -54,8 +54,8 @@ Supported environment variables:
 |-----------------------------------------------|---------------------------------------|---------------------------------------------|
 | AppSettings__Auth__Email                      | your@example.com                      | Garmin account email                        |
 | AppSettings__Auth__Password                   | verySecretPassword                    | Garmin account password                     |
-| AppSettings__Auth__AccessToken                | (token value)                         | Optional: Garmin OAuth access token         |
-| AppSettings__Auth__TokenSecret                | (token secret)                        | Optional: Garmin OAuth token secret         |
+| AppSettings__Auth__AccessToken                | (refresh token)                       | Optional: Garmin DI refresh token (`accessToken` of a previous upload result) |
+| AppSettings__Auth__TokenSecret                | (client ID)                           | Optional: Garmin DI client ID (`tokenSecret` of a previous upload result)     |
 | AppSettings__UserProfileSettings__Age         | yourAge                               | User age                                    |
 | AppSettings__UserProfileSettings__Height      | yourHeightInCm                        | User height in centimeters                  |
 | AppSettings__UserProfileSettings__Gender      | 0 for Female, 1 for Male              | User gender                                 |

@@ -12,7 +12,7 @@ namespace YetAnotherGarminConnectClient
     public interface IClient
     {
         public OAuth2Token OAuth2Token { get; }
-        Task SetOAuth2Token(string accessToken, string tokenSecret);
+        Task RefreshOAuth2Token(string refreshToken, string diClientId);
         Task<GarminAuthenciationResult> Authenticate(string email, string password);
         Task<GarminAuthenciationResult> CompleteMFAAuthAsync(string mfaCode);
         Task<UploadResponse> UploadActivity(string format, byte[] file);
